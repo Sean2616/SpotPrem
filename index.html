@@ -135,7 +135,7 @@ footer{margin-top:38px;border-top:1px solid var(--line);padding-top:22px;color:v
     </div>
     <div class="stats">
       <span class="stat" id="hero-count">Memuat akun…</span>
-      <span class="stat">Total Spotify yang sudah dibagikan di web ini: <b id="sidebar-count">0 akun</b></span>
+      <span class="stat">Sudah dibagikan: <b id="sidebar-count">0 akun Spotify</b></span>
       <span class="stat" id="sidebar-active">Siap dipakai</span>
     </div>
   </header>
@@ -466,7 +466,7 @@ footer{margin-top:38px;border-top:1px solid var(--line);padding-top:22px;color:v
 
     function updateCounts(total, active, shown) {
         const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
-        set('sidebar-count', total + ' akun');
+        set('sidebar-count', total + ' akun Spotify');
         set('sidebar-active', 'Update akun harian');
         set('hero-count', active + ' akun aktif siap dipakai');
         set('top-count', active > 0 ? active + ' Akun Aktif' : 'Lihat Akun');
