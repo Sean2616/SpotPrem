@@ -135,7 +135,7 @@ footer{margin-top:38px;border-top:1px solid var(--line);padding-top:22px;color:v
     </div>
     <div class="stats">
       <span class="stat" id="hero-count">Memuat akun…</span>
-      <span class="stat">Koleksi hari ini: <b id="sidebar-count">0 akun</b></span>
+      <span class="stat">Total Spotify yang sudah dibagikan di web ini: <b id="sidebar-count">0 akun</b></span>
       <span class="stat" id="sidebar-active">Siap dipakai</span>
     </div>
   </header>
@@ -386,7 +386,7 @@ footer{margin-top:38px;border-top:1px solid var(--line);padding-top:22px;color:v
                 container.innerHTML = `
                     <div class="col-span-full bg-spotifyCard border border-white/10 rounded-xl p-6 text-center">
                         <p class="text-white font-bold text-base mb-1">Stok akun aktif hari ini sedang habis</p>
-                        <p class="text-spotifyGray text-sm mb-4">Semua ${accounts.length} akun hari ini berstatus Penuh / Limit. Silakan cek lagi saat update harian berikutnya.</p>
+                        <p class="text-spotifyGray text-sm mb-4">Semua ${accounts.length} akun yang dibagikan berstatus Penuh / Limit. Silakan cek lagi saat update harian berikutnya.</p>
                         <button onclick="setFilter('all')" class="bg-white text-black text-sm font-bold px-5 py-2 rounded-full hover:scale-[1.03] transition">Lihat Semua Akun (${accounts.length})</button>
                     </div>
                 `;
@@ -467,8 +467,8 @@ footer{margin-top:38px;border-top:1px solid var(--line);padding-top:22px;color:v
     function updateCounts(total, active, shown) {
         const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
         set('sidebar-count', total + ' akun');
-        set('sidebar-active', active + ' akun siap dipakai');
-        set('hero-count', active + ' akun aktif • ' + total + ' akun hari ini');
+        set('sidebar-active', 'Update akun harian');
+        set('hero-count', active + ' akun aktif siap dipakai');
         set('top-count', active > 0 ? active + ' Akun Aktif' : 'Lihat Akun');
         set('result-count', shown !== total ? 'Menampilkan ' + shown + ' dari ' + total + ' akun' : total + ' akun');
     }
